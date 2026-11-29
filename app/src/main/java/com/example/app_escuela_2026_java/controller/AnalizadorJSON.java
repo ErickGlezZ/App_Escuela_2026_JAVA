@@ -17,41 +17,11 @@ import java.util.ArrayList;
 
 public class AnalizadorJSON {
 
+
     public JSONObject peticionHTTP(
             String direccionUrl,
             String metodo,
             ArrayList<String> datos) {
-
-        if (datos == null || datos.size() != 7) {
-            throw new IllegalArgumentException(
-                    "Se necesitan exactamente 7 campos del alumno."
-            );
-        }
-
-        String cadenaJSON;
-
-        try {
-
-            JSONObject objeto = new JSONObject();
-
-            // Los nombres deben coincidir con los que recibe PHP.
-            objeto.put("nc", datos.get(0));
-            objeto.put("nombre", datos.get(1));
-            objeto.put("primerAp", datos.get(2));
-            objeto.put("segundoAp", datos.get(3));
-            objeto.put("fechaNac", datos.get(4));
-            objeto.put("semestre", datos.get(5));
-            objeto.put("carrera", datos.get(6));
-
-            cadenaJSON = objeto.toString();
-
-        } catch (JSONException e) {
-
-            throw new RuntimeException(
-                    "Error al construir el JSON.",
-                    e
-            );
-        }
 
         HttpURLConnection conexion = null;
 
@@ -62,46 +32,78 @@ public class AnalizadorJSON {
             conexion = (HttpURLConnection) url.openConnection();
 
             conexion.setRequestMethod(metodo);
-            conexion.setDoOutput(true);
-
             conexion.setConnectTimeout(15000);
             conexion.setReadTimeout(15000);
-
-            conexion.setRequestProperty(
-                    "Content-Type",
-                    "application/json; charset=UTF-8"
-            );
 
             conexion.setRequestProperty(
                     "Accept",
                     "application/json"
             );
 
-            byte[] datosJSON =
-                    cadenaJSON.getBytes(StandardCharsets.UTF_8);
+            // SOLICITUD POST: enviar JSON.
+            if (metodo.equalsIgnoreCase("POST")) {
 
-            conexion.setFixedLengthStreamingMode(datosJSON.length);
+                if (datos == null || datos.size() != 7) {
 
-            // ENVIAR JSON AL SERVIDOR.
+                    throw new IllegalArgumentException(
+                            "Se necesitan los 7 campos del alumno."
+                    );
 
-            try (OutputStream os = conexion.getOutputStream()) {
+                }
 
-                os.write(datosJSON);
-                os.flush();
+                JSONObject objeto = new JSONObject();
+
+                objeto.put("nc", datos.get(0));
+                objeto.put("nombre", datos.get(1));
+                objeto.put("primerAp", datos.get(2));
+                objeto.put("segundoAp", datos.get(3));
+                objeto.put("fechaNac", datos.get(4));
+                objeto.put("semestre", datos.get(5));
+                objeto.put("carrera", datos.get(6));
+
+                byte[] datosJSON = objeto.toString().getBytes(
+                        StandardCharsets.UTF_8
+                );
+
+                conexion.setDoOutput(true);
+
+                conexion.setRequestProperty(
+                        "Content-Type",
+                        "application/json; charset=UTF-8"
+                );
+
+                conexion.setFixedLengthStreamingMode(datosJSON.length);
+
+                try (OutputStream os = conexion.getOutputStream()) {
+
+                    os.write(datosJSON);
+                    os.flush();
+
+                }
 
             }
 
-            // RECIBIR RESPUESTA DEL SERVIDOR.
+            // SOLICITUD GET: no enviar cuerpo.
+            else if (metodo.equalsIgnoreCase("GET")) {
 
+                conexion.setDoInput(true);
+
+            } else {
+
+                throw new IllegalArgumentException(
+                        "Método HTTP no permitido: " + metodo
+                );
+
+            }
+
+            // RECIBIR RESPUESTA.
             int codigoRespuesta = conexion.getResponseCode();
 
             InputStream is;
 
             if (codigoRespuesta >= 200 && codigoRespuesta < 300) {
 
-                is = new BufferedInputStream(
-                        conexion.getInputStream()
-                );
+                is = conexion.getInputStream();
 
             } else {
 
@@ -126,7 +128,9 @@ public class AnalizadorJSON {
                 String fila;
 
                 while ((fila = br.readLine()) != null) {
+
                     cadena.append(fila);
+
                 }
 
             }
@@ -136,18 +140,18 @@ public class AnalizadorJSON {
             if (respuesta.trim().isEmpty()) {
 
                 throw new IOException(
-                        "El servidor devolvió una respuesta vacía. HTTP: "
-                                + codigoRespuesta
+                        "El servidor devolvió una respuesta vacía."
                 );
 
             }
 
-            // También procesamos los JSON de error (HTTP 400, 500, etc.).
             JSONObject jsonObject = new JSONObject(respuesta);
 
             if (codigoRespuesta < 200 || codigoRespuesta >= 300) {
 
-                jsonObject.put("_httpCode", codigoRespuesta);
+                throw new IOException(
+                        "Error HTTP " + codigoRespuesta + ": " + respuesta
+                );
 
             }
 
@@ -163,9 +167,13 @@ public class AnalizadorJSON {
         } finally {
 
             if (conexion != null) {
+
                 conexion.disconnect();
+
             }
 
         }
+
     }
+
 }
