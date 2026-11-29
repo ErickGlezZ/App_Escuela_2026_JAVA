@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <Button
+        android:id="@+id/btn_altas"
+        android:layout_width="131dp"
+        android:layout_height="67dp"
+        android:layout_marginStart="151dp"
+        android:layout_marginTop="114dp"
+        android:layout_marginEnd="129dp"
+        android:onClick="abrirActivities"
+        android:text="AGREGAR"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btn_bajas"
+        android:layout_width="131dp"
+        android:layout_height="67dp"
+        android:layout_marginStart="158dp"
+        android:layout_marginTop="73dp"
+        android:layout_marginEnd="122dp"
+        android:onClick="abrirActivities"
+        android:text="ELIMINAR"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_altas" />
+
+    <Button
+        android:id="@+id/btn_cambios"
+        android:layout_width="131dp"
+        android:layout_height="67dp"
+        android:layout_marginStart="158dp"
+        android:layout_marginTop="36dp"
+        android:layout_marginEnd="122dp"
+        android:onClick="abrirActivities"
+        android:text="MODIFICAR"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_bajas" />
+
+    <Button
+        android:id="@+id/btn_consultas"
+        android:layout_width="131dp"
+        android:layout_height="67dp"
+        android:layout_marginStart="158dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="122dp"
+        android:layout_marginBottom="400dp"
+        android:onClick="abrirActivities"
+        android:text="CONSULTAR"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_cambios" />
+</androidx.constraintlayout.widget.ConstraintLayout>
