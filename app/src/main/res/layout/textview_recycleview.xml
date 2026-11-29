@@ -1,11 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:textStyle="bold"
-    android:textSize="20dp"
-    android:textColor="#00F"
-    android:id="@+id/textView_registros">
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="7dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="5dp"
+    app:cardUseCompatPadding="true"
+    app:cardBackgroundColor="#FFFFFF">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
 
-</TextView>
+        <!-- Encabezado -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="DATOS DEL ALUMNO"
+            android:textColor="#1565C0"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08"
+            android:paddingBottom="10dp"/>
+
+        <!-- Separador -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="#E3EDF8"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Información del alumno -->
+        <TextView
+            android:id="@+id/textView_registros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Número de control: 123456\nNombre: Alumno de ejemplo"
+            android:textColor="#334155"
+            android:textSize="15sp"
+            android:lineSpacingExtra="5dp"
+            android:textStyle="normal"
+            android:fontFamily="sans"/>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

@@ -1,61 +1,165 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F1F5F9">
 
+    <!-- Encabezado -->
+    <LinearLayout
+        android:id="@+id/encabezado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1565C0"
+        android:paddingStart="26dp"
+        android:paddingEnd="26dp"
+        android:paddingTop="45dp"
+        android:paddingBottom="38dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SISTEMA ESCOLAR"
+            android:textColor="#BBDEFB"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.12"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Gestión de alumnos"
+            android:textColor="#FFFFFF"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:layout_marginTop="9dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selecciona una opción para administrar la información escolar. Las funciones 'Eliminar' y 'Modificar' estan en proceso disculpe las molestias :("
+            android:textColor="#E3F2FD"
+            android:textSize="14sp"
+            android:layout_marginTop="7dp"/>
+
+    </LinearLayout>
+
+    <!-- Título de opciones -->
+    <TextView
+        android:id="@+id/titulo_opciones"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="OPCIONES DISPONIBLES"
+        android:textColor="#334155"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="15dp"
+        app:layout_constraintTop_toBottomOf="@id/encabezado"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Botón agregar -->
     <Button
         android:id="@+id/btn_altas"
-        android:layout_width="131dp"
-        android:layout_height="67dp"
-        android:layout_marginStart="151dp"
-        android:layout_marginTop="114dp"
-        android:layout_marginEnd="129dp"
+        android:layout_width="0dp"
+        android:layout_height="65dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:backgroundTint="#1565C0"
+        android:text="＋   AGREGAR ALUMNO"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:elevation="3dp"
         android:onClick="abrirActivities"
-        android:text="AGREGAR"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:cornerRadius="14dp"
+        app:layout_constraintTop_toBottomOf="@id/titulo_opciones"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"/>
 
+    <!-- Botón eliminar -->
     <Button
         android:id="@+id/btn_bajas"
-        android:layout_width="131dp"
-        android:layout_height="67dp"
-        android:layout_marginStart="158dp"
-        android:layout_marginTop="73dp"
-        android:layout_marginEnd="122dp"
+        android:layout_width="0dp"
+        android:layout_height="65dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="17dp"
+        android:backgroundTint="#FFFFFF"
+        android:text="✕   ELIMINAR ALUMNO"
+        android:textColor="#DC2626"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:elevation="3dp"
         android:onClick="abrirActivities"
-        android:text="ELIMINAR"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:cornerRadius="14dp"
+        app:strokeColor="#FECACA"
+        app:strokeWidth="1dp"
+        app:layout_constraintTop_toBottomOf="@id/btn_altas"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_altas" />
+        app:layout_constraintEnd_toEndOf="parent"/>
 
+    <!-- Botón modificar -->
     <Button
         android:id="@+id/btn_cambios"
-        android:layout_width="131dp"
-        android:layout_height="67dp"
-        android:layout_marginStart="158dp"
-        android:layout_marginTop="36dp"
-        android:layout_marginEnd="122dp"
+        android:layout_width="0dp"
+        android:layout_height="65dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="17dp"
+        android:backgroundTint="#FFFFFF"
+        android:text="✎   MODIFICAR ALUMNO"
+        android:textColor="#1565C0"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:elevation="3dp"
         android:onClick="abrirActivities"
-        android:text="MODIFICAR"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:cornerRadius="14dp"
+        app:strokeColor="#BFDBFE"
+        app:strokeWidth="1dp"
+        app:layout_constraintTop_toBottomOf="@id/btn_bajas"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_bajas" />
+        app:layout_constraintEnd_toEndOf="parent"/>
 
+    <!-- Botón consultar -->
     <Button
         android:id="@+id/btn_consultas"
-        android:layout_width="131dp"
-        android:layout_height="67dp"
-        android:layout_marginStart="158dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="122dp"
-        android:layout_marginBottom="400dp"
+        android:layout_width="0dp"
+        android:layout_height="65dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginTop="17dp"
+        android:backgroundTint="#FFFFFF"
+        android:text="⌕   CONSULTAR ALUMNOS"
+        android:textColor="#0F766E"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:elevation="3dp"
         android:onClick="abrirActivities"
-        android:text="CONSULTAR"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:cornerRadius="14dp"
+        app:strokeColor="#99F6E4"
+        app:strokeWidth="1dp"
+        app:layout_constraintTop_toBottomOf="@id/btn_cambios"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_cambios" />
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Pie de pantalla -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sistema de administración escolar"
+        android:textColor="#94A3B8"
+        android:textSize="12sp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
