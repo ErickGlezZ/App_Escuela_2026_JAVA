@@ -22,8 +22,8 @@ public class ActivityAltas extends Activity {
 
     // Dirección pública de la API en AwardSpace.
     private static final String URL_API =
-            "https://sistemaabcc-alumnos.atwebpages.com/api_php_mysql/api_mysql_altas.php";
-            //http://sistemaabcc-alumnos.atwebpages.com/api_php_mysql/api_mysql_altas.php
+            "http://sistemaabcc-alumnos.atwebpages.com/api_php_mysql/api_mysql_altas.php";
+
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
